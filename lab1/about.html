@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Explorer • About</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../lab3/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100">
+    <header class="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-slate-900/60 bg-slate-900/90 border-b border-slate-800">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a class="group inline-flex items-center gap-2" href="./index.html">
+            <span class="inline-flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-900 font-black">B</span>
+            <span class="text-lg font-semibold tracking-wide group-hover:text-emerald-300 transition-colors">Book Explorer</span>
+          </a>
+          <ul class="hidden sm:flex items-center gap-6 text-sm">
+            <li><a class="hover:text-emerald-300" href="./index.html">Home</a></li>
+            <li><a class="hover:text-emerald-300" href="./favorites.html">Favorites</a></li>
+            <li><a class="text-emerald-300" href="./about.html">About</a></li>
+          </ul>
+          <button id="mobileMenuBtn" class="sm:hidden inline-flex items-center rounded-md border border-slate-700 px-3 py-1.5 hover:bg-slate-800" aria-label="Toggle Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+        <div id="mobileMenu" class="sm:hidden hidden pb-4">
+          <ul class="space-y-2 text-sm">
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./index.html">Home</a></li>
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./favorites.html">Favorites</a></li>
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./about.html">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-10">
+      <h1 class="text-3xl font-bold">About Book Explorer</h1>
+      <p class="mt-4 text-slate-300">Welcome to Book Explorer!
+This website helps you discover, explore, and save your favorite books. You can search for books by title or author, read short descriptions, and even add the ones you love to your favorites list.
+Book Explorer was created for book lovers who want a simple and beautiful way to find their next great read.</p>
+      <ul class="mt-6 space-y-2 text-slate-400 list-disc list-inside">
+        <li>Discover</li>
+        <li>Learn</li>
+        <li>Focus</li>
+      </ul>
+    </main>
+
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 text-sm text-slate-400 flex items-center justify-between">
+        <p>© <span id="year"></span> Book Explorer</p>
+        <a class="hover:text-emerald-300" href="./index.html">Back to Home</a>
+      </div>
+    </footer>
+
+    <script type="module" src="../lab2/aboutPage.js"></script>
+  </body>
+  </html>
+
+
