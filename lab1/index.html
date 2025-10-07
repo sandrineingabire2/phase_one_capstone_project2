@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Book Explorer • Home</title>
+    <meta name="description" content="Browse, search, and favorite books with a clean, responsive UI." />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="../lab3/styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 selection:bg-emerald-300/30 selection:text-emerald-100">
+    <header class="sticky top-0 z-30 backdrop-blur supports-[backdrop-filter]:bg-slate-900/60 bg-slate-900/90 border-b border-slate-800">
+      <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between">
+          <a class="group inline-flex items-center gap-2" href="./index.html">
+            <span class="inline-flex size-8 items-center justify-center rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-400 text-slate-900 font-black">B</span>
+            <span class="text-lg font-semibold tracking-wide group-hover:text-emerald-300 transition-colors">Book Explorer</span>
+          </a>
+          <ul class="hidden sm:flex items-center gap-6 text-sm">
+            <li><a class="hover:text-emerald-300" href="./index.html">Home</a></li>
+            <li><a class="hover:text-emerald-300" href="./favorites.html">Favorites</a></li>
+            <li><a class="hover:text-emerald-300" href="./about.html">About</a></li>
+            <li>
+              <a class="inline-flex items-center gap-2 rounded-md border border-emerald-400/30 bg-emerald-400/10 px-3 py-1.5 text-emerald-200 hover:bg-emerald-400/20" href="https://openlibrary.org/developers/api" target="_blank" rel="noreferrer noopener">API</a>
+            </li>
+          </ul>
+          <button id="mobileMenuBtn" class="sm:hidden inline-flex items-center rounded-md border border-slate-700 px-3 py-1.5 hover:bg-slate-800" aria-label="Toggle Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+        </div>
+        <div id="mobileMenu" class="sm:hidden hidden pb-4">
+          <ul class="space-y-2 text-sm">
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./index.html">Home</a></li>
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./favorites.html">Favorites</a></li>
+            <li><a class="block rounded-md px-3 py-2 hover:bg-slate-800" href="./about.html">About</a></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <section class="relative overflow-hidden">
+      <div class="pointer-events-none absolute inset-0 -z-10">
+        <div class="hero-glow"></div>
+      </div>
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+        <div class="grid gap-10 lg:grid-cols-2 lg:items-center">
+          <div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight">
+              Discover your next favorite <span class="bg-gradient-to-br from-emerald-300 to-cyan-300 bg-clip-text text-transparent">book</span>
+            </h1>
+            <p class="mt-4 text-slate-300 max-w-prose">
+             Dive into stories, discover authors, and explore a world full of imagination.
+Your next great book is waiting for you — start exploring now!
+            </p>
+            <form id="searchForm" class="mt-6 flex flex-col sm:flex-row gap-3" role="search">
+              <input id="searchInput" class="w-full rounded-md border border-slate-700 bg-slate-900 px-4 py-3 placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-emerald-400" type="search" placeholder="Search books by title..." aria-label="Search books by title" />
+              <button class="inline-flex items-center justify-center rounded-md bg-emerald-400 px-5 py-3 font-semibold text-slate-900 hover:bg-emerald-300 active:bg-emerald-200" type="submit">
+                Search
+              </button>
+            </form>
+          </div>
+          <div class="hidden lg:block">
+            <div class="relative mx-auto aspect-[4/3] w-full max-w-xl rounded-2xl border border-emerald-400/20 bg-gradient-to-br from-slate-900 to-slate-800 p-6 shadow-2xl">
+              <div class="absolute -top-3 -left-3 size-20 rounded-full bg-emerald-400/20 blur-2xl"></div>
+              <div class="absolute -bottom-6 -right-4 size-28 rounded-full bg-cyan-400/20 blur-2xl"></div>
+              <p class="text-slate-300">Our Mission</p>
+              <ul class="mt-4 space-y-2 text-sm text-slate-400 list-disc list-inside">
+                <li>Find your favorite books</li>
+                <li>Find your favorite authors</li>
+                <li>Pick wisely</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pb-16">
+      <div id="feedbackBar" class="mb-4 hidden text-sm"></div>
+
+      <div id="loading" class="hidden py-10 text-center text-slate-400">Loading books...</div>
+      <div id="emptyState" class="hidden py-10 text-center text-slate-400">No results found. Try a different search.</div>
+
+      <section aria-label="Books" class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" id="booksGrid">
+        <!-- Cards inserted dynamically -->
+      </section>
+    </main>
+
+    <footer class="border-t border-slate-800">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 text-sm text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+        <p>© <span id="year"></span> Book Explorer</p>
+        <p class="text-slate-500">Built with Open Library API</p>
+      </div>
+    </footer>
+
+    <script type="module" src="../lab2/main.js"></script>
+  </body>
+  </html>
+
+
